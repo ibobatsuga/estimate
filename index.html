@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>EstiMate — Kalkulator RAB Bengkel Las Widodo</title>
+  <meta name="description" content="Aplikasi Kalkulator HPP, Estimasi RAB Pemotongan Besi & Surat Penawaran Bengkel Las Widodo.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="ikon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="ikon.svg">
+  <link rel="stylesheet" href="style.css?v=2026112101">
+</head>
+<body>
+
+  <!-- Kontainer Utama -->
+  <div class="wadah-app">
+
+    <!-- Navigasi Samping / Sidebar -->
+    <aside class="nav-samping">
+      <div class="brand-wadah">
+        <div class="brand-logo">
+          <img src="ikon.svg" alt="EstiMate" width="42" height="42">
+        </div>
+        <div class="brand-teks">
+          <span class="brand-nama">EstiMate</span>
+          <span class="brand-sub">Bengkel Las Widodo</span>
+          <span class="brand-tag">Spesialis Kanopi, Pagar & Konstruksi</span>
+        </div>
+      </div>
+
+      <nav class="daftar-nav">
+        <button type="button" class="nav-item aktif" data-target="hal-kalkulator">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+          <span>Kalkulator RAB</span>
+        </button>
+        <button type="button" class="nav-item" data-target="hal-proyek">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span>Daftar Proyek</span>
+        </button>
+        <button type="button" class="nav-item" data-target="hal-katalog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span>Harga Bahan Besi</span>
+        </button>
+        <button type="button" class="nav-item" data-target="hal-keuangan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Laba Rugi Proyek</span>
+        </button>
+        <button type="button" class="nav-item" data-target="hal-pengaturan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Profil Bengkel</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-info-workshop">
+        <div class="status-bengkel">⚡ Bengkel Las Widodo</div>
+        <small class="workshop-sub">Kerapian Las & Ketebalan Bahan Terjamin</small>
+      </div>
+    </aside>
+
+    <!-- Konten Halaman -->
+    <main class="konten-halaman">
+
+      <!-- ============================================== -->
+      <!-- TAB 1: KALKULATOR RAB & HITUNG HPP OTOMATIS -->
+      <!-- ============================================== -->
+      <section id="hal-kalkulator" class="halaman aktif">
+        <div class="header-halaman">
+          <div>
+            <h1>Kalkulator RAB & HPP Fabrikasi Las</h1>
+            <p class="sub-header">Hitung kebutuhan batang besi 6m, atap, ongkos tukang, HPP, dan harga penawaran konsumen.</p>
+          </div>
+          <button type="button" class="btn-sekunder" id="btnResetKalkulator">🔄 Bersihkan Form</button>
+        </div>
+
+        <div class="tata-kalkulator-grid">
+          
+          <!-- Sisi Kiri: Form Input Dimensi & Spesifikasi -->
+          <div class="kartu-form-kalkulator">
+            <h3 class="judul-bagian-form">1. Data Proyek & Dimensi Konstruksi</h3>
+            
+            <div class="baris-ganda">
+              <div class="bidang-form">
+                <label for="calcNamaProyek">Nama Pekerjaan / Proyek *</label>
+                <input type="text" id="calcNamaProyek" value="Kanopi Minimalis Alderon" required>
+              </div>
+              <div class="bidang-form">
+                <label for="calcKonsumen">Nama Pelanggan *</label>
+                <input type="text" id="calcKonsumen" placeholder="Contoh: Bp. Hendra / Perum Griya Asri">
+              </div>
+            </div>
+
+            <div class="baris-ganda">
+              <div class="bidang-form">
+                <label for="calcJenisPekerjaan">Jenis Pekerjaan</label>
+                <select id="calcJenisPekerjaan">
+                  <option value="Kanopi" selected>Kanopi Carport / Teras</option>
+                  <option value="Pagar">Pagar Minimalis / Tempa</option>
+                  <option value="Teralis">Teralis Jendela & Pintu Kawat Nyamuk</option>
+                  <option value="Railing">Railing Tangga / Balkon</option>
+                  <option value="PintuDorong">Pintu Dorong / Lipat Henderson</option>
+                  <option value="RangkaAtap">Rangka Atap / Mezanin Besi</option>
+                  <option value="Kustom">Pekerjaan Kustom Lainnya</option>
+                </select>
+              </div>
+              <div class="bidang-form">
+                <label for="calcNoHp">Nomor WhatsApp Pelanggan</label>
+                <input type="tel" id="calcNoHp" placeholder="08xxxxxxxxxx">
+              </div>
+            </div>
+
+            <div class="kotak-dimensi-highlight">
+              <div class="baris-tiga">
+                <div class="bidang-form">
+                  <label for="calcPanjang">Panjang (Meter) *</label>
+                  <input type="number" id="calcPanjang" step="0.05" min="0.1" value="6.0" required>
+                </div>
+                <div class="bidang-form">
+                  <label for="calcLebar">Lebar / Tinggi (Meter) *</label>
+                  <input type="number" id="calcLebar" step="0.05" min="0.1" value="3.5" required>
+                </div>
+                <div class="bidang-form">
+                  <label>Total Luas Konstruksi</label>
+                  <div class="hasil-luas-display" id="displayLuas">21.00 m²</div>
+                </div>
+              </div>
+            </div>
+
+            <h3 class="judul-bagian-form" style="margin-top: 20px;">2. Pemilihan Bahan Besi & Atap</h3>
+            
+            <div class="baris-ganda">
+              <div class="bidang-form">
+                <label for="calcRangkaUtama">Rangka Bingkai / Tiang Utama</label>
+                <select id="calcRangkaUtama">
+                  <!-- Diisi dinamis dari master bahan -->
+                </select>
+              </div>
+              <div class="bidang-form">
+                <label for="calcRangkaIsian">Rangka Jari-Jari / Kaso Isian</label>
+                <select id="calcRangkaIsian">
+                  <!-- Diisi dinamis -->
+                </select>
+              </div>
+            </div>
+
+            <div class="baris-ganda">
+              <div class="bidang-form">
+                <label for="calcJenisAtap">Jenis Atap Penutup</label>
+                <select id="calcJenisAtap">
+                  <!-- Diisi dinamis -->
+                </select>
+              </div>
+              <div class="bidang-form">
+                <label for="calcFinishingCat">Finishing Cat</label>
+                <select id="calcFinishingCat">
+                  <option value="duco">Cat Duco Semprot + Epoxy Primer (Rekomendasi)</option>
+                  <option value="standar">Cat Zinc Chromate + Topcoat Standar</option>
+                  <option value="powder">Powder Coating Oven</option>
+                  <option value="tanpa">Tanpa Cat (Hanya Meni Dasar)</option>
+                </select>
+              </div>
+            </div>
+
+            <h3 class="judul-bagian-form" style="margin-top: 20px;">3. Tenaga Kerja & Biaya Lapangan</h3>
+            
+            <div class="baris-tiga">
+              <div class="bidang-form">
+                <label for="calcHariKerja">Estimasi Hari Kerja</label>
+                <input type="number" id="calcHariKerja" min="1" value="4">
+              </div>
+              <div class="bidang-form">
+                <label for="calcJumlahTukang">Jumlah Tukang + Kenek</label>
+                <input type="number" id="calcJumlahTukang" min="1" value="2">
+              </div>
+              <div class="bidang-form">
+                <label for="calcBiayaTransport">Transport & Pasang (Rp)</label>
+                <input type="number" id="calcBiayaTransport" step="10000" value="250000">
+              </div>
+            </div>
+
+            <div class="baris-ganda">
+              <div class="bidang-form">
+                <label for="calcMarginPersen">Target Margin Keuntungan Bengkel (%)</label>
+                <input type="number" id="calcMarginPersen" min="0" max="100" value="30">
+              </div>
+              <div class="bidang-form">
+                <label for="calcAlamatProyek">Alamat Pemasangan</label>
+                <input type="text" id="calcAlamatProyek" placeholder="Contoh: Jl. Ringroad Selatan No. 8">
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Sisi Kanan: Kartu Live HPP & Penawaran -->
+          <div class="kartu-hasil-kalkulasi">
+            <div class="kepala-hasil">
+              <h3>Rincian Kalkulasi RAB & HPP</h3>
+              <span class="badge-live">Otomatis Terkalkulasi</span>
+            </div>
+
+            <!-- TABEL KEBUTUHAN MATERIAL 6 METER -->
+            <div class="box-rincian-material">
+              <h4>Kebutuhan Batang Besi 6m & Material:</h4>
+              <ul class="daftar-kebutuhan-material" id="listKebutuhanMaterial">
+                <!-- Diisi via JS -->
+              </ul>
+            </div>
+
+            <!-- BREAKDOWN BIAYA HPP -->
+            <div class="daftar-breakdown-biaya">
+              <div class="baris-biaya">
+                <span>Biaya Material Besi & Atap:</span>
+                <b id="resBiayaMaterial">Rp0</b>
+              </div>
+              <div class="baris-biaya">
+                <span>Konsumabel (Kawat Las, Gerinda, Baut):</span>
+                <b id="resBiayaKonsumabel">Rp0</b>
+              </div>
+              <div class="baris-biaya">
+                <span>Cat Dasar & Finishing:</span>
+                <b id="resBiayaCat">Rp0</b>
+              </div>
+              <div class="baris-biaya">
+                <span>Ongkos Upah Tukang:</span>
+                <b id="resBiayaUpah">Rp0</b>
+              </div>
+              <div class="baris-biaya">
+                <span>Transport & Dynabolt Pasang:</span>
+                <b id="resBiayaTransport">Rp0</b>
+              </div>
+
+              <div class="garis-pembatas"></div>
+
+              <!-- TOTAL HPP MODAL -->
+              <div class="baris-biaya baris-hpp">
+                <span>TOTAL HPP MODAL BENGKLEL:</span>
+                <strong id="resTotalHpp">Rp0</strong>
+              </div>
+
+              <!-- MARGIN PROFIT -->
+              <div class="baris-biaya baris-profit">
+                <span>Estimasi Margin Keuntungan:</span>
+                <strong class="teks-hijau" id="resProfitNominal">+Rp0</strong>
+              </div>
+
+              <div class="garis-pembatas-tebal"></div>
+
+              <!-- HARGA PENAWARAN KONSUMEN -->
+              <div class="kotak-penawaran-final">
+                <span class="label-final">HARGA PENAWARAN KONSUMEN:</span>
+                <div class="angka-final" id="resHargaPenawaran">Rp0</div>
+                <div class="harga-per-meter" id="resHargaPerMeter">Rp0 / m²</div>
+              </div>
+            </div>
+
+            <!-- TOMBOL AKSI SIMPAN & CETAK -->
+            <div class="baris-tombol-aksi-kalkulator">
+              <button type="button" class="btn-utama btn-lebar" id="btnSimpanProyek">💾 Simpan Proyek</button>
+              <button type="button" class="btn-sekunder btn-lebar" id="btnLihatSuratRAB">📄 Buat Surat Penawaran (RAB)</button>
+              <button type="button" class="btn-wa btn-lebar" id="btnKirimPenawaranWa">📲 Kirim Penawaran WA</button>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- TAB 2: DAFTAR PROYEK & KONTRAK ORDER -->
+      <!-- ============================================== -->
+      <section id="hal-proyek" class="halaman">
+        <div class="header-halaman">
+          <div>
+            <h1>Daftar Proyek & Kontrak Bengkel Las</h1>
+            <p class="sub-header">Kelola pesanan, progres perakitan di workshop, dan pelunasan pembayaran pelanggan.</p>
+          </div>
+          <button type="button" class="btn-utama" id="btnBukaKalkulatorBaru">+ Buat Proyek Baru</button>
+        </div>
+
+        <div class="filter-proyek-baris">
+          <div class="grup-filter">
+            <label for="filterStatusProyek">Status Proyek:</label>
+            <select id="filterStatusProyek">
+              <option value="semua">Semua Status</option>
+              <option value="Penawaran">Survey / Penawaran</option>
+              <option value="DP Masuk">DP Masuk (Fabrikasi)</option>
+              <option value="Pemasangan">Pemasangan Lapangan</option>
+              <option value="Selesai">Selesai & Lunas</option>
+            </select>
+          </div>
+          <div class="grup-filter flex-cari">
+            <label for="cariProyekInput">Cari Pelanggan / Proyek:</label>
+            <input type="text" id="cariProyekInput" placeholder="Ketik nama pelanggan, proyek, atau alamat...">
+          </div>
+        </div>
+
+        <div class="kartu-tabel">
+          <div class="tabel-gulir">
+            <table class="tabel-data">
+              <thead>
+                <tr>
+                  <th>No. RAB</th>
+                  <th>Pelanggan</th>
+                  <th>Pekerjaan & Ukuran</th>
+                  <th>Nilai Kontrak</th>
+                  <th>HPP Modal</th>
+                  <th>Terbayar (DP)</th>
+                  <th>Sisa Tagihan</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyDaftarProyek">
+                <!-- Diisi via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- TAB 3: KATALOG MASTER HARGA BAHAN BESI -->
+      <!-- ============================================== -->
+      <section id="hal-katalog" class="halaman">
+        <div class="header-halaman">
+          <div>
+            <h1>Master Bahan Besi & Satuan Biaya</h1>
+            <p class="sub-header">Daftar harga satuan besi batang 6m, atap, cat, kawat las, dan upah tukang Bengkel Las Widodo.</p>
+          </div>
+          <button type="button" class="btn-utama" id="btnTambahBahanBaru">+ Tambah Bahan Baru</button>
+        </div>
+
+        <div class="kartu-tabel">
+          <div class="tabel-gulir">
+            <table class="tabel-data">
+              <thead>
+                <tr>
+                  <th>Kategori</th>
+                  <th>Nama Spesifikasi Bahan</th>
+                  <th>Satuan</th>
+                  <th>Harga Satuan (Rp)</th>
+                  <th>Keterangan / Merek</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyMasterBahan">
+                <!-- Diisi JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- TAB 4: REKAPITULASI LABA RUGI PROYEK -->
+      <!-- ============================================== -->
+      <section id="hal-keuangan" class="halaman">
+        <div class="header-halaman">
+          <div>
+            <h1>Rekapitulasi Keuangan & Laba Rugi</h1>
+            <p class="sub-header">Analisis margin keuntungan, realisasi omset, dan piutang proyek pelanggan.</p>
+          </div>
+          <button type="button" class="btn-sekunder" id="btnEksporCsvKeuangan">📥 Ekspor Laporan CSV</button>
+        </div>
+
+        <!-- 4 KARTU METRIK LABA RUGI -->
+        <div class="grid-metrik-utama">
+          <div class="kartu-metrik border-emas">
+            <span class="metrik-label">Total Omset Penawaran</span>
+            <div class="metrik-angka teks-emas" id="finTotalOmset">Rp0</div>
+            <span class="metrik-ket" id="finJumlahProyek">0 proyek terdaftar</span>
+          </div>
+          <div class="kartu-metrik border-merah">
+            <span class="metrik-label">Total Estimasi HPP Modal</span>
+            <div class="metrik-angka teks-merah" id="finTotalHpp">Rp0</div>
+            <span class="metrik-ket">Bahan, upah & transport</span>
+          </div>
+          <div class="kartu-metrik border-hijau">
+            <span class="metrik-label">Estimasi Total Laba Bersih</span>
+            <div class="metrik-angka teks-hijau" id="finTotalLaba">Rp0</div>
+            <span class="metrik-ket" id="finRataMargin">Rata-rata margin: 0%</span>
+          </div>
+          <div class="kartu-metrik border-biru">
+            <span class="metrik-label">Total Piutang / Belum Lunas</span>
+            <div class="metrik-angka teks-biru" id="finTotalPiutang">Rp0</div>
+            <span class="metrik-ket">Sisa pembayaran konsumen</span>
+          </div>
+        </div>
+
+        <!-- TABEL RINCIAN LABA PROYEK -->
+        <div class="kartu-tabel">
+          <div class="tabel-gulir">
+            <table class="tabel-data">
+              <thead>
+                <tr>
+                  <th>No. RAB</th>
+                  <th>Nama Proyek</th>
+                  <th>Pelanggan</th>
+                  <th>Nilai Kontrak</th>
+                  <th>HPP Modal</th>
+                  <th>Laba Kotor</th>
+                  <th>Margin %</th>
+                  <th>Status Bayar</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyRincianLaba">
+                <!-- Diisi via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================== -->
+      <!-- TAB 5: PROFIL BENGKEL & PENGATURAN -->
+      <!-- ============================================== -->
+      <section id="hal-pengaturan" class="halaman">
+        <div class="header-halaman">
+          <div>
+            <h1>Profil Bengkel Las & Pencadangan Data</h1>
+            <p class="sub-header">Atur identitas bengkel pada surat penawaran resmi, rekening pembayaran, dan cadangan lokal.</p>
+          </div>
+        </div>
+
+        <div class="grid-pengaturan">
+          
+          <!-- Form Profil Bengkel Las -->
+          <div class="kartu-pengaturan">
+            <h3>Identitas Bengkel Las Widodo</h3>
+            <form id="formProfilBengkel">
+              <div class="bidang-form">
+                <label for="setNamaBengkel">Nama Bengkel / Usaha</label>
+                <input type="text" id="setNamaBengkel" value="Bengkel Las Widodo" required>
+              </div>
+              <div class="baris-ganda">
+                <div class="bidang-form">
+                  <label for="setPemilik">Nama Pemilik / Penanggung Jawab</label>
+                  <input type="text" id="setPemilik" value="Widodo" required>
+                </div>
+                <div class="bidang-form">
+                  <label for="setNoHp">No. Telepon / WhatsApp</label>
+                  <input type="text" id="setNoHp" value="081234567890" required>
+                </div>
+              </div>
+              <div class="bidang-form">
+                <label for="setAlamat">Alamat Workshop / Bengkel</label>
+                <input type="text" id="setAlamat" value="Jl. Raya Sentra Konstruksi No. 45, Yogyakarta" required>
+              </div>
+              <div class="bidang-form">
+                <label for="setRekening">Nomor Rekening Pembayaran DP & Pelunasan</label>
+                <input type="text" id="setRekening" value="BCA 0372819281 a.n. Widodo" required>
+              </div>
+              <div class="bidang-form">
+                <label for="setCatatanGaransi">Ketentuan Garansi & Syarat Pembayaran</label>
+                <textarea id="setCatatanGaransi" rows="3" required>1. Garansi kebocoran atap & konstruksi selama 6 bulan.
+2. Pembayaran: DP 50% saat deal, 30% saat barang dikirim/rakit, 20% saat serah terima selesai.
+3. Penawaran berlaku selama 14 hari sejak diterbitkan.</textarea>
+              </div>
+              <button type="submit" class="btn-utama">Simpan Profil Bengkel</button>
+            </form>
+          </div>
+
+          <!-- Cadangan & Pemulihan Data -->
+          <div class="kartu-pengaturan">
+            <h3>Cadangan & Pemulihan Data Proyek</h3>
+            <p class="redup-kecil">Seluruh data kalkulasi, proyek, dan harga master tersimpan aman di browser Anda tanpa server.</p>
+
+            <div class="daftar-tombol-backup">
+              <button type="button" class="btn-sekunder" id="btnUnduhBackupJson">💾 Unduh Cadangan Data Lengkap (JSON)</button>
+              
+              <label class="btn-sekunder tombol-file">
+                📂 Pulihkan Data dari Berkas JSON
+                <input type="file" id="inputPulihkanJson" accept=".json" hidden>
+              </label>
+
+              <button type="button" class="btn-sekunder" id="btnEksporProyekCsv">📑 Ekspor Semua Proyek ke CSV</button>
+            </div>
+
+            <div class="kotak-peringatan-reset">
+              <h4>Atur Ulang Data Bawaan</h4>
+              <p>Kembalikan data ke contoh asli Bengkel Las Widodo.</p>
+              <button type="button" class="btn-sekunder btn-danger" id="btnResetDemoData">🔄 Reset ke Data Demo</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL 1: SURAT PENAWARAN HARGA (RAB) RESMI A4 -->
+  <!-- ============================================== -->
+  <div id="modalSuratRAB" class="modal-latar" hidden>
+    <div class="modal-kotak modal-rab-wadah">
+      <div class="modal-kepala no-print">
+        <h3>Surat Penawaran Harga (RAB) Resmi</h3>
+        <button type="button" class="btn-tutup-modal" id="btnTutupModalRAB">✕</button>
+      </div>
+
+      <!-- KERTAS SURAT PENAWARAN A4 PRINTABLE -->
+      <article class="kertas-rab-a4" id="kertasSuratRAB">
+        <header class="kop-rab">
+          <div class="kop-kiri">
+            <img src="ikon.svg" alt="Bengkel Las Widodo" width="46" height="46" class="kop-logo">
+            <div>
+              <h2>BENGKEL LAS WIDODO</h2>
+              <p>Spesialis Kanopi, Pagar Minimalis, Teralis, Railing & Konstruksi Besi</p>
+              <small id="rabAlamatBengkel">Jl. Raya Sentra Konstruksi No. 45, Yogyakarta • WA: 081234567890</small>
+            </div>
+          </div>
+          <div class="kop-kanan">
+            <div class="badge-rab-kop">SURAT PENAWARAN HARGA</div>
+            <div class="nomor-rab" id="rabNomorSurat">No: RAB-WDD-2026-001</div>
+            <div class="tgl-rab" id="rabTanggalSurat">Yogyakarta, 21 November 2026</div>
+          </div>
+        </header>
+
+        <div class="garis-kop-rab"></div>
+
+        <div class="rab-meta-pelanggan">
+          <div class="baris-tamu">
+            <span>Kepada Yth:</span> <b id="rabNamaPelanggan">Bp. Hendra</b>
+          </div>
+          <div class="baris-tamu">
+            <span>Lokasi Pekerjaan:</span> <span id="rabLokasiPekerjaan">Perum Griya Asri Blok B No. 12</span>
+          </div>
+          <div class="baris-tamu">
+            <span>Pekerjaan:</span> <b id="rabJudulPekerjaan">Pemasangan Kanopi Carport Minimalis Alderon</b>
+          </div>
+          <div class="baris-tamu">
+            <span>Dimensi / Luas:</span> <span id="rabDimensiLuas">Panjang 6.0m x Lebar 3.5m = 21.00 m²</span>
+          </div>
+        </div>
+
+        <div class="rab-tabel-wadah">
+          <table class="tabel-rab-resmi">
+            <thead>
+              <tr>
+                <th style="width: 40px;">No</th>
+                <th>Uraian Pekerjaan & Spesifikasi Bahan</th>
+                <th>Volume</th>
+                <th>Satuan</th>
+                <th>Harga Satuan (Rp)</th>
+                <th>Jumlah (Rp)</th>
+              </tr>
+            </thead>
+            <tbody id="rabTbodyRincian">
+              <!-- Diisi JS -->
+            </tbody>
+            <tfoot>
+              <tr class="baris-total-rab">
+                <td colspan="5" style="text-align: right;"><b>TOTAL PENAWARAN (NETT):</b></td>
+                <td><b id="rabTotalPenawaran">Rp0</b></td>
+              </tr>
+              <tr class="baris-terbilang">
+                <td colspan="6">
+                  <span>Terbilang: </span><i id="rabTerbilangTeks">Nol Rupiah</i>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- Ketentuan Pembayaran & Garansi -->
+        <div class="rab-syarat-ketentuan">
+          <b>Syarat & Ketentuan Pembayaran:</b>
+          <div id="rabKetentuanTeks">
+            1. Pembayaran DP 50% saat kesepakatan order disetujui.<br>
+            2. Termin kedua 30% saat rangka besi siap dipasang di lokasi.<br>
+            3. Pelunasan 20% setelah pekerjaan selesai 100% dan serah terima rapi.<br>
+            4. Garansi konstruksi dan kebocoran atap selama 6 bulan.
+          </div>
+          <p class="rekening-teks" id="rabRekeningTeks">Pembayaran transfer melalui Rekening: BCA 0372819281 a.n. Widodo</p>
+        </div>
+
+        <!-- Tanda Tangan Pengesahan -->
+        <footer class="rab-ttd-row">
+          <div class="rab-ttd-box">
+            <p>Disetujui Oleh (Pelanggan),</p>
+            <div class="ruang-ttd-rab"></div>
+            <p>( <span id="rabTtdPelanggan">Bp. Hendra</span> )</p>
+          </div>
+          <div class="rab-ttd-box">
+            <p>Hormat Kami,<br><b>Bengkel Las Widodo</b></p>
+            <div class="ruang-ttd-rab"></div>
+            <p>( <span id="rabTtdPemilik">Widodo</span> )</p>
+          </div>
+        </footer>
+      </article>
+
+      <div class="modal-kaki no-print baris-tombol-rab">
+        <a id="btnKirimWaSuratRAB" href="#" target="_blank" class="btn-wa">📲 Kirim Penawaran via WhatsApp</a>
+        <button type="button" class="btn-utama" id="btnCetakSuratRAB">🖨️ Cetak Lembar A4</button>
+        <button type="button" class="btn-sekunder" id="btnTutupRABKaki">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL 2: CATAT PEMBAYARAN / UPDATE PROYEK -->
+  <!-- ============================================== -->
+  <div id="modalBayarProyek" class="modal-latar" hidden>
+    <div class="modal-kotak">
+      <div class="modal-kepala">
+        <h3>Update Progres & Pembayaran Proyek</h3>
+        <button type="button" class="btn-tutup-modal" id="btnTutupModalBayarProyek">✕</button>
+      </div>
+      <form id="formBayarProyek" class="modal-badan">
+        <input type="hidden" id="bayarProyekId">
+        <div class="bidang-form">
+          <label>Nama Proyek & Pelanggan:</label>
+          <strong id="labelBayarProyekNama">-</strong>
+        </div>
+        <div class="baris-ganda">
+          <div class="bidang-form">
+            <label>Total Nilai Kontrak:</label>
+            <span id="labelBayarNilaiKontrak" class="teks-emas">Rp0</span>
+          </div>
+          <div class="bidang-form">
+            <label>Sudah Terbayar:</label>
+            <span id="labelBayarSudahMasuk" class="teks-hijau">Rp0</span>
+          </div>
+        </div>
+        <div class="bidang-form">
+          <label for="bayarStatusProyek">Status Pengerjaan Saat Ini *</label>
+          <select id="bayarStatusProyek">
+            <option value="Penawaran">Survey / Penawaran</option>
+            <option value="DP Masuk">DP Masuk (Proses Fabrikasi)</option>
+            <option value="Pemasangan">Pemasangan di Lapangan</option>
+            <option value="Selesai">Selesai 100% & Lunas</option>
+          </select>
+        </div>
+        <div class="bidang-form">
+          <label for="bayarTambahNominal">Catat Tambahan Pembayaran (Rp)</label>
+          <input type="number" id="bayarTambahNominal" step="10000" min="0" value="0">
+          <small class="bantu">Masukkan jumlah uang yang diserahkan pelanggan (DP atau pelunasan).</small>
+        </div>
+        <div class="bidang-form">
+          <label for="bayarCatatanKeterangan">Keterangan Pembayaran</label>
+          <input type="text" id="bayarCatatanKeterangan" placeholder="Contoh: DP 50% via transfer BCA">
+        </div>
+        <div class="modal-kaki">
+          <button type="button" class="btn-sekunder" id="btnBatalBayarProyek">Batal</button>
+          <button type="submit" class="btn-utama">Simpan Pembayaran</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- MODAL 3: TAMBAH / EDIT BAHAN BESI MASTER -->
+  <!-- ============================================== -->
+  <div id="modalMasterBahan" class="modal-latar" hidden>
+    <div class="modal-kotak">
+      <div class="modal-kepala">
+        <h3 id="judulModalBahan">Tambah Bahan Besi Master</h3>
+        <button type="button" class="btn-tutup-modal" id="btnTutupModalBahan">✕</button>
+      </div>
+      <form id="formMasterBahan" class="modal-badan">
+        <input type="hidden" id="formBahanId">
+        <div class="bidang-form">
+          <label for="formBahanKategori">Kategori Bahan *</label>
+          <select id="formBahanKategori" required>
+            <option value="besi">Besi Profil (Batang 6m)</option>
+            <option value="atap">Atap Penutup (per m²)</option>
+            <option value="cat">Bahan Cat & Pelapis</option>
+            <option value="konsumabel">Konsumabel (Kawat Las, Baut, dll)</option>
+            <option value="upah">Tenaga Kerja (per hari)</option>
+          </select>
+        </div>
+        <div class="bidang-form">
+          <label for="formBahanNama">Nama Spesifikasi Bahan *</label>
+          <input type="text" id="formBahanNama" required placeholder="Contoh: Hollow Galvanis 40x60 t:1.6mm">
+        </div>
+        <div class="baris-ganda">
+          <div class="bidang-form">
+            <label for="formBahanSatuan">Satuan *</label>
+            <input type="text" id="formBahanSatuan" required placeholder="Batang 6m, m², kaleng, hari">
+          </div>
+          <div class="bidang-form">
+            <label for="formBahanHarga">Harga Satuan (Rp) *</label>
+            <input type="number" id="formBahanHarga" min="0" step="500" required placeholder="185000">
+          </div>
+        </div>
+        <div class="bidang-form">
+          <label for="formBahanKet">Keterangan / Merek / Tebal</label>
+          <input type="text" id="formBahanKet" placeholder="Contoh: Standar SNI, Anti Karat">
+        </div>
+        <div class="modal-kaki">
+          <button type="button" class="btn-sekunder" id="btnBatalBahan">Batal</button>
+          <button type="submit" class="btn-utama">Simpan Bahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js?v=2026112101"></script>
+</body>
+</html>

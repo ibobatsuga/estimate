@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="metalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="50%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+    <linearGradient id="sparkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Latar Belakang Kotak Tumpul Industrial -->
+  <rect width="512" height="512" rx="108" fill="url(#bgGrad)"/>
+  <rect x="24" y="24" width="464" height="464" rx="88" fill="none" stroke="#334155" stroke-width="4" opacity="0.6"/>
+
+  <!-- Rangka Besi Hollow Persegi Konstruksi -->
+  <g transform="translate(64, 70)">
+    <rect x="30" y="40" width="324" height="260" rx="14" fill="none" stroke="url(#metalGrad)" stroke-width="24"/>
+    
+    <!-- Garis Kisi / Teralis / Baja Konstruksi -->
+    <line x1="138" y1="52" x2="138" y2="288" stroke="url(#metalGrad)" stroke-width="14" stroke-linecap="round"/>
+    <line x1="246" y1="52" x2="246" y2="288" stroke="url(#metalGrad)" stroke-width="14" stroke-linecap="round"/>
+    <line x1="42" y1="170" x2="342" y2="170" stroke="url(#metalGrad)" stroke-width="14" stroke-linecap="round"/>
+
+    <!-- Torch Las Listrik Menembak Titik Sambungan (Percikan Api) -->
+    <!-- Stik Las Listrik -->
+    <line x1="38" y1="48" x2="-20" y2="-10" stroke="#e2e8f0" stroke-width="16" stroke-linecap="round"/>
+    <line x1="30" y1="40" x2="8" y2="18" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>
+
+    <!-- Percikan Las (Sparks) -->
+    <g filter="url(#glow)">
+      <circle cx="36" cy="44" r="18" fill="url(#sparkGrad)"/>
+      <circle cx="36" cy="44" r="8" fill="#ffffff"/>
+      <line x1="36" y1="44" x2="70" y2="18" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+      <line x1="36" y1="44" x2="60" y2="72" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+      <line x1="36" y1="44" x2="8" y2="78" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+      <line x1="36" y1="44" x2="82" y2="40" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- Simbol Kalkulator & Estimasi RAB -->
+    <g transform="translate(190, 210)" filter="url(#glow)">
+      <rect width="160" height="110" rx="16" fill="#0f172a" stroke="#f59e0b" stroke-width="6"/>
+      <text x="80" y="55" font-family="-apple-system, sans-serif" font-size="34" font-weight="900" fill="#f59e0b" text-anchor="middle" dominant-baseline="middle">RAB</text>
+      <text x="80" y="88" font-family="-apple-system, sans-serif" font-size="16" font-weight="700" fill="#38bdf8" text-anchor="middle" dominant-baseline="middle">ESTIMATE</text>
+    </g>
+  </g>
+</svg>
